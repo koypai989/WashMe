@@ -1,0 +1,60 @@
+
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+
+
+<!-- ====== Footer (คลื่นหลายชั้น) ====== -->
+<footer class="relative mt-20 text-white overflow-hidden">
+
+  <!-- พื้นหลังไล่สี -->
+  <div class="absolute inset-0 bg-gradient-to-r from-indigo-700 via-purple-700 to-indigo-800"></div>
+
+  <!-- คลื่นชั้นที่ 1 (จางสุด / ใหญ่สุด) -->
+  <svg aria-hidden="true"
+       class="absolute -top-10 left-0 w-[140%] h-56 opacity-30 pointer-events-none"
+       viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="waveG1" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%"  stop-color="#A78BFA"/>
+        <stop offset="100%" stop-color="#6366F1"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#waveG1)"
+          d="M0,160L60,149.3C120,139,240,117,360,122.7C480,128,600,160,720,181.3C840,203,960,213,1080,213.3C1200,213,1320,203,1380,197.3L1440,192L1440,0L0,0Z" />
+  </svg>
+
+  <!-- คลื่นชั้นที่ 2 -->
+  <svg aria-hidden="true"
+       class="absolute -top-6 left-0 w-[140%] h-56 opacity-45 pointer-events-none"
+       viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="waveG2" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%"  stop-color="#C4B5FD"/>
+        <stop offset="100%" stop-color="#818CF8"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#waveG2)"
+          d="M0,224L80,197.3C160,171,320,117,480,112C640,107,800,149,960,176C1120,203,1280,213,1360,218.7L1440,224L1440,0L0,0Z" />
+  </svg>
+
+  <!-- คลื่นชั้นที่ 3 (เข้มสุด / อยู่หน้า) -->
+  <svg aria-hidden="true"
+       class="absolute -top-2 left-0 w-[140%] h-56 opacity-70 pointer-events-none"
+       viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="waveG3" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%"  stop-color="#E9D5FF"/>
+        <stop offset="100%" stop-color="#A78BFA"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#waveG3)"
+          d="M0,256L60,256C120,256,240,256,360,240C480,224,600,192,720,170.7C840,149,960,139,1080,154.7C1200,171,1320,213,1380,234.7L1440,256L1440,0L0,0Z" />
+  </svg>
+
+  <!-- เนื้อหาใน footer -->
+  <div class="relative z-10">
+      <div class="border-t border-white/20 mt-10 pt-6 text-center text-xs text-white/80">
+        Copyright © 2025 WashMe+
+      </div>
+    </div>
+  </div>
+</footer>
