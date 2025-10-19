@@ -7,7 +7,7 @@
   <title>รายละเอียดบริการรับผ้า | WashMe+</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-white text-slate-800">
+<body class="bg-white text-slate-800 min-h-screen flex flex-col bg-slate-50 font-sans">
 
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
 
@@ -32,7 +32,7 @@
   </section>
 
   <!-- Main content -->
-  <main class="max-w-5xl mx-auto px-6 py-10 space-y-12 leading-relaxed">
+  <main class="max-w-5xl mx-auto px-6 py-10 space-y-12 leading-relaxed min-h-[calc(100vh-4rem)]">
 
     <!-- ขั้นตอนการรับผ้า -->
     <section>

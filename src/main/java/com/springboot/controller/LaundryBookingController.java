@@ -93,12 +93,16 @@ public class LaundryBookingController {
     }
 
     @GetMapping("/tracking")
-    public ModelAndView trackOrder(@RequestParam("bookingId") int bookingId) {
+    public ModelAndView trackOrder(@RequestParam("bookingId") int bookingId,
+    @RequestParam(value ="userId",required=false)String UID) {
         LaundryBooking booking = laundryBookingService.getBookingsBybookingId(bookingId);
         ModelAndView mav = new ModelAndView("orderTracking");
         mav.addObject("status", booking.getStatus());
         mav.addObject("service", booking.getService());
         mav.addObject("booking", booking);
+        if(!(UID == null)){
+            mav.addObject("UID", UID);
+        }
         return mav;
     }
 

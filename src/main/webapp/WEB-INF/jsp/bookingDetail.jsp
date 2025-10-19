@@ -7,8 +7,9 @@
 <title>รายละเอียดคำสั่งซื้อ | WashMe</title>
 <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-50 font-[Poppins] min-h-screen">
+<body class="bg-gray-50 font-sans min-h-screen flex flex-col bg-slate-50">
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
+  <main class="flex-grow min-h-[calc(100vh-4rem)]">
 <div class="max-w-3xl mx-auto mt-10 bg-white rounded-2xl shadow-md p-8">
   <h2 class="text-2xl font-semibold border-l-4 border-blue-600 pl-3 mb-5">รายละเอียดคำสั่งซื้อ</h2>
   <div class="space-y-3 text-slate-700">
@@ -24,7 +25,7 @@
     <a href="${pageContext.request.contextPath}/me/profile" class="text-blue-600 hover:underline">ย้อนกลับ</a>
   </div>
 </div>
-
+  </main>
     <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
 </body>
 </html>

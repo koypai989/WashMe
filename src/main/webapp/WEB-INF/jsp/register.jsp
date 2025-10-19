@@ -50,16 +50,13 @@
     });
   </script>
 </head>
-<body class="bg-slate-50">
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans">
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
-
+<main class="flex-grow min-h-[calc(100vh-4rem)]">
   <div class="max-w-3xl mx-auto px-4 py-10">
     <div class="bg-white rounded-2xl shadow-xl p-8">
       <h1 class="text-2xl font-semibold text-slate-900">สมัครสมาชิก</h1>
       <p class="text-sm text-slate-500 mt-1">ลงทะเบียนเพื่อเริ่มใช้บริการ WashMe</p>
-
-      <c:set var="user" value="${sessionScope.user}" />
-      <c:set var="errors" value="${sessionScope.errors}" />
 
       <form method="post" action="/doRegister" accept-charset="UTF-8" class="mt-8 space-y-6">
         <!-- email -->
@@ -185,7 +182,7 @@
   <c:remove var="user" scope="session" />
   <c:remove var="errors" scope="session" />
   <c:remove var="error" scope="session" />
-
+</main>
   <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
 </body>
 </html>

@@ -12,12 +12,12 @@
     body { font-family: 'Poppins', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-50 min-h-screen flex flex-col">
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans">
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
 
   <c:set var="isEdit" value="${param.edit eq '1' or param.edit eq 'true'}" />
 
-  <main class="flex-grow flex justify-center items-start py-10 px-4">
+  <main class="flex-grow flex justify-center items-start py-10 px-4 min-h-[calc(100vh-4rem)]">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-3xl p-8">
 
       <!-- ส่วนหัว -->

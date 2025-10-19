@@ -56,7 +56,7 @@ public interface LaundryBookingRepository extends JpaRepository<LaundryBooking, 
                 lb.status,
                 case
                   when lb.service = 'ซักผ้าปกติ' then 50
-                  when lb.service = 'ซักผ้าด่วน' then 60
+                  when lb.service = 'ซักผ้าด่วน' then 80
                   when lb.service = 'ซักผ้าหนัก' then 100
                   when lb.service = 'รีดผ้า' then 30
                   when lb.service = 'ซักรีด' then 70

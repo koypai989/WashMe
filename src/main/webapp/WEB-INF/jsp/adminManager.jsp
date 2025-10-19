@@ -14,11 +14,11 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 </head>
-<body class="bg-slate-50 min-h-screen">
+<body class="bg-slate-50 min-h-screen" >
 
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
 
-  <main class="max-w-6xl mx-auto px-4 py-8">
+  <main class="max-w-6xl mx-auto px-4 py-8 min-h-[calc(100vh-4rem)]">
     <header class="mb-6">
       <h1 class="text-2xl font-semibold text-slate-800">จัดการผู้ใช้</h1>
       <p class="text-slate-600 mt-1">แก้ไข/ยืนยัน/ลบข้อมูลผู้ใช้ในระบบ</p>

@@ -7,10 +7,10 @@
   <title>รายละเอียดบริการส่งคืนผ้า | WashMe+</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-white text-slate-800">
+<body class="bg-white text-slate-800 min-h-screen flex flex-col bg-slate-50 font-sans">
 
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
-
+<main class="flex-grow min-h-[calc(100vh-4rem)]">
   <!-- Breadcrumb -->
   <nav class="max-w-6xl mx-auto px-6 mt-6 text-sm text-slate-500">
     <a href="${pageContext.request.contextPath}/home" class="hover:text-indigo-600">หน้าหลัก</a>
@@ -75,6 +75,6 @@
   </main>
 
   <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
-
+</main>
 </body>
 </html>

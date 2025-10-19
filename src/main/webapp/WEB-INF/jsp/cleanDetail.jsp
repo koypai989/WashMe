@@ -7,12 +7,12 @@
   <title>รายละเอียดบริการซักอบรีด | WashMe+</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-white text-slate-800">
+<body class="bg-white text-slate-800 font-sans">
 
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
 
   <!-- Breadcrumb -->
-  <nav class="max-w-6xl mx-auto px-6 mt-6 text-sm text-slate-500">
+  <nav class="max-w-6xl mx-auto px-6 mt-6 text-sm text-slate-500 flex items-center gap-1">
     <a href="${pageContext.request.contextPath}/home" class="hover:text-indigo-600">หน้าหลัก</a>
     <span class="mx-2">/</span>
     <span class="text-slate-700 font-medium">บริการซักอบรีด</span>
@@ -32,7 +32,7 @@
   </section>
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-6 py-10 space-y-12 leading-relaxed">
+  <main class="max-w-5xl mx-auto px-6 py-10 space-y-12 leading-relaxed min-h-[calc(100vh-4rem)]">
 
     <!-- แนะนำบริการ -->
     <section>
@@ -112,7 +112,6 @@
       </ul>
     </section>
   </main>
-
   <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
 
 </body>

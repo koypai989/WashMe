@@ -7,10 +7,10 @@
   <title>คำสั่งซักผ้าของฉัน | WashMe+</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 min-h-screen">
+<body class="bg-slate-50 min-h-screen  flex flex-col font-sans">
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
 
-  <main class="max-w-4xl mx-auto px-4 py-10">
+  <main class="max-w-4xl mx-auto px-4 py-10 min-h-[calc(100vh-4rem)]">
     <h1 class="text-2xl font-bold text-slate-800 mb-6">คำสั่งซักผ้าของฉัน</h1>
 
     <c:choose>

@@ -60,7 +60,8 @@ public class paymentController {
 
         LaundryBooking lb = laundryBookingService.getBookingsBybookingId(bookingId);
         AllWaitingBooking awb = laundryBookingService.getAllWaitingBookingsById(bookingId);
-        User user = userService.getUserById((Integer)session.getAttribute("userId"));
+        System.out.println(awb.getPrice());
+        User user = userService.getUserById((Integer)session.getAttribute("userId") );
         if(method.equals("cash")){
             if (lb.getService().equals("ซักรีดพร้อมกัน")) {
                 lb.setStatus(utilities.changeBookingStatus4step(lb.getStatus()));
@@ -69,6 +70,7 @@ public class paymentController {
             }
         }else{
             if(user.getCredit()<awb.getPrice()){
+                
                 ra.addAttribute("error", "credit ไม่เพียงพอ");
                 return "redirect:/payment";
             }else{
@@ -91,6 +93,7 @@ public class paymentController {
 
         }
         laundryBookingService.save(lb);
+        ra.addFlashAttribute("success", "ทำรายการสำเร็จ");
         return "redirect:/payment";
     } 
 

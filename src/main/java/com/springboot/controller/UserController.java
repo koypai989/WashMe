@@ -49,7 +49,7 @@ public class UserController {
 			@RequestParam(value = "verified", required = false) String verified,
 			@RequestParam("password") String password,
 			@RequestParam(value = "confirmPassword", required = false) String confirmPassword,
-			HttpSession session) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+			HttpSession session,RedirectAttributes ra) throws UnsupportedEncodingException, NoSuchAlgorithmException {
 
 		var errors = new java.util.LinkedHashMap<String, String>();
 
@@ -80,8 +80,8 @@ public class UserController {
 		user.setVerified("true".equalsIgnoreCase(verified) || "on".equalsIgnoreCase(verified));
 
 		if (!errors.isEmpty()) {
-			session.setAttribute("errors", errors);
-			session.setAttribute("user", user);
+			ra.addFlashAttribute("errors", errors);
+			ra.addFlashAttribute("user", user);
 			return new ModelAndView("redirect:/register");
 		}
 
@@ -90,10 +90,11 @@ public class UserController {
 			session.setAttribute("userLogin", user.getEmail());
 			session.setAttribute("role", roleReturnAfterRegistry);
 			session.setAttribute("userId", user.getUserId());
+			ra.addFlashAttribute("success", "สมัครบัญชีสำเร็จ");
 			return new ModelAndView("redirect:/home");
 		} else {
-			session.setAttribute("error", "สมัครสมาชิกไม่สำเร็จ");
-			session.setAttribute("user", user);
+			ra.addFlashAttribute("error", "สมัครสมาชิกไม่สำเร็จ");
+			ra.addFlashAttribute("user", user);
 			return new ModelAndView("redirect:/register");
 		}
 	}
@@ -255,7 +256,6 @@ public ModelAndView myProfile(
 			
 		
 		List<LaundryBooking> bookings = bookingService.getBookingsByUserId(userId);
-
 		ModelAndView mav = new ModelAndView("orderList");
 		mav.addObject("bookings", bookings);
 		mav.addObject("UID", userId);

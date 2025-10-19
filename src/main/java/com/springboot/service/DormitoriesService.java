@@ -91,7 +91,7 @@ public class DormitoriesService {
             if (dorm == null)
                 return false;
 
-            dorm.setDormName(name);
+            dorm.setDormName(name); 
             dorm.setAddress(address);
             dorm.setManagerName(managerName);
             dorm.setContactNumber(contactNumber);

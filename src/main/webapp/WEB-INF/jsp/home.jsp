@@ -16,17 +16,31 @@
         background-color: rgba(0, 0, 0, 0.4); 
         background-image: linear-gradient(to right, rgba(0, 0, 0, 0.6) 30%, transparent 100%);
     }
-    /* Simple CSS transition for image fading/sliding */
+
     .slide-item {
         opacity: 0;
-        transition: opacity 1.5s ease-in-out; /* Slowed transition for smoother change */
+        transition: opacity 1.5s ease-in-out; 
     }
     .slide-item.active {
         opacity: 1;
     }
 </style>
 </head>
-<body class="bg-slate-50 min-h-screen antialiased">
+<body class="bg-slate-50 min-h-screen antialiased font-sans">
+<c:if test="${not empty success}">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      Swal.fire({
+        title: 'สำเร็จ!',
+        text: '${success}',
+        icon: 'success',
+        confirmButtonText: 'ตกลง',
+        confirmButtonColor: '#4f46e5'
+      });
+    });
+  </script>
+</c:if>
 
     <script>
         tailwind.config = {
@@ -39,8 +53,8 @@
     </script>
     
     <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
-
-    <section class="relative w-full h-[500px] overflow-hidden">
+     <main class="flex-grow min-h-[calc(100vh-4rem)]">
+    <section class="relative w-full h-[700px] overflow-hidden">
         
         <div id="image-carousel" class="absolute inset-0">
             
@@ -49,11 +63,7 @@
             </div>
 
             <div class="slide-item absolute inset-0 bg-cover bg-center" 
-                 style="background-image: url('${pageContext.request.contextPath}/assets/home/washme_hero_2.jpg');">
-            </div>
-            
-            <div class="slide-item absolute inset-0 bg-cover bg-center" 
-                 style="background-image: url('${pageContext.request.contextPath}/assets/home/washme_hero_3.jpg');">
+                 style="background-image: url('${pageContext.request.contextPath}/assets/home/Main1.png');">
             </div>
 
         </div>
@@ -212,7 +222,7 @@
                     </p>
                     <a href="${pageContext.request.contextPath}/service/delivery-detail"
                         class="text-primary text-sm font-semibold hover:underline flex items-center">
-                        รายละเอียดการรับ-ส่ง
+                        รายละเอียดการรับผ้า
                         <svg class="h-4 w-4 ml-1" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                     </a>
                 </div>
@@ -279,7 +289,7 @@
             </div>
         </div>
     </section>
-
+</main>
     <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
 </body>
 </html>

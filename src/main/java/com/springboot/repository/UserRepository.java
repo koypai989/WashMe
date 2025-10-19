@@ -16,4 +16,4 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     List<User> findByRoomNumberAndDormId(String roomNumber, String dormId);
     
     List<User> findByFullNameContainingIgnoreCaseOrderByFullNameAsc(String keyword);
-}
+} 

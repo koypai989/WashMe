@@ -8,9 +8,10 @@
   <title>ติดตามสถานะคำสั่งซักผ้า | WashMe+</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50">
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans">
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
 
+   <main class="flex-grow min-h-[calc(100vh-4rem)]">
   <!-- Map status to step -->
   <c:set var="activeStep" value="0"/>
   <c:choose>
@@ -133,9 +134,30 @@
             </button>
         </form>
        </c:if>
+      <c:choose>
+        <c:when test="${empty UID}">
+          <form method="get" action="<c:url value='/booking/history' />" class="mt-8 text-center">
+            <button type="submit" class="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-white
+              hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">
+              ย้อนกลับ
+            </button>
+          </form>
+        </c:when>
+        <c:otherwise>
+          <form method="post" action="<c:url value='/orderDetail' />" class="mt-8 text-center">
+            <input type="hidden" name="status" value="${status}">
+            <input type="hidden" name="userId" value="${UID}">
+            <button type="submit" class="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-white
+              hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400">
+              ย้อนกลับ
+            </button>
+          </form>
+        </c:otherwise>
+      </c:choose>
+       
     </div>
   </div>
-  
+  </main>
     <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
 </body>
 </html>

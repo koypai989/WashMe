@@ -2,14 +2,13 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="th">
-<head>
   <meta charset="UTF-8" />
   <title>WashMe! | จัดการหอพัก</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 min-h-screen">
+<body class="bg-slate-50 min-h-screen flex flex-col bg-slate-50 font-sans">
   <%@ include file="/WEB-INF/views/fragments/navbar.jspf" %>
-
+<main class="flex-grow min-h-[calc(100vh-4rem)]">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="flex items-center justify-between">
       <div>
@@ -186,7 +185,7 @@
       </c:forEach>
     </div>
   </div>
-  
+  </main>
     <%@ include file="/WEB-INF/views/fragments/footer.jspf" %>
 </body>
 </html>
